@@ -1,0 +1,60 @@
+
+#vishal
+#RewriteEngine On
+# Cond means condition, d means directory
+#RewriteCond %{REQUEST_FILENAME} !-d
+#f means file
+#RewriteCond %{REQUEST_FILENAME}\.php -f
+#NC means non-casesencitive
+#RewriteRule ^(.*)$ $1.php [NC,L]
+
+#me
+#RewriteEngine  on
+#RewriteCond %{REQUEST_FILENAME} !-f
+#RewriteRule ^(.*)$ $1.php
+
+#Remove or hide .php from url
+#RewriteEngine On
+#RewriteCond %{REQUEST_FILENAME} !-f
+#RewriteRule ^([^\.]+)$ $1.php [NC,L]
+
+DirectoryIndex login.php login.html parking-page.html
+
+#Remove or hide .html and .php from url
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^([^\.]+)$ $1.php [NC,L]
+RewriteRule ^([^\.]+)$ $1.html [NC,L]
+
+
+
+
+# <IfModule mod_rewrite.c>
+
+# RewriteEngine On
+
+# RewriteBase /
+# RewriteCond %{REQUEST_FILENAME} !-d
+# RewriteCond %{REQUEST_FILENAME} !-f
+# RewriteRule ^(.+)$ index.php [QSA,L]
+
+# </IfModule>
+
+## EXPIRES HEADER CACHING ##
+# <IfModule mod_expires.c>
+# ExpiresActive On
+# ExpiresByType image/jpg "access 1 year"
+# ExpiresByType image/jpeg "access 1 year"
+# ExpiresByType image/gif "access 1 year"
+# ExpiresByType image/png "access 1 year"
+# ExpiresByType image/svg "access 1 year"
+# ExpiresByType text/css "access 1 month"
+# ExpiresByType application/pdf "access 1 month"
+# ExpiresByType application/javascript "access 1 month"
+# ExpiresByType application/x-javascript "access 1 month"
+# ExpiresByType application/x-shockwave-flash "access 1 month"
+# ExpiresByType image/x-icon "access 1 year"
+# ExpiresDefault "access 2 days"
+# </IfModule>
+## EXPIRES HEADER CACHING ##
+
